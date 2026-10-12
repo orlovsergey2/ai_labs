@@ -1,0 +1,8 @@
+```json
+{
+  "risk_level": "high",
+  "category": "Brute Force Attack",
+  "reason": "Multiple failed login attempts followed by a successful login from an unexpected IP address strongly suggests a brute-force attack or credential stuffing attempt.",
+  "recommended_action": "Immediately investigate the source IP address, review user account activity, implement multi-factor authentication (MFA), and consider rate limiting login attempts."
+}
+```

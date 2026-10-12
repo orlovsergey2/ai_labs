@@ -1,0 +1,17 @@
+{
+  "k": 5,
+  "n_docs": 35,
+  "n_queries": 12,
+  "semantic": {
+    "precision_at_k": 0.3,
+    "recall_at_k": 0.9583,
+    "mrr": 1.0,
+    "avg_latency_ms": 43.17
+  },
+  "baseline_tfidf": {
+    "precision_at_k": 0.1167,
+    "recall_at_k": 0.4167,
+    "mrr": 0.5833,
+    "avg_latency_ms": 1.012
+  }
+}

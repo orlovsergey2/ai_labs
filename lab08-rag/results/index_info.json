@@ -1,0 +1,8 @@
+{
+  "model": "intfloat/multilingual-e5-small",
+  "device": "cpu",
+  "n_chunks": 20,
+  "dim": 384,
+  "build_time_s": 0.973,
+  "normalized": true
+}

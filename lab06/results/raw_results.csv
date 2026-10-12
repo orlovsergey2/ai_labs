@@ -1,0 +1,460 @@
+test_id,type,provider,model,tag,prompt,response,latency_s,ttft_s,input_tokens,output_tokens,tokens_per_s,score,attempts,error,cpu_percent,ram_percent,ram_used_gb,vram_mib,gpu_percent
+T01,classification,local,google/gemma-3-4b,main,"Классифицируй событие ИБ: «пять неуспешных входов, затем успешный вход с нового IP». Ответь одним сл","suspicious
+",3.871,3.683,86,4,21.28,2,1,,26.9,92.5,12.9,,
+T02,classification,local,google/gemma-3-4b,main,Классифицируй событие ИБ: «обычный вход сотрудника в 9:00 с рабочего ноутбука». Ответь одним словом:,"normal
+",2.985,2.862,85,3,24.39,2,1,,28.8,92.6,12.9,,
+T03,classification,local,google/gemma-3-4b,main,Классифицируй событие ИБ: «обнаружено подключение к известному C2-домену». Ответь одним словом: norm,"```json
+{
+  ""classification"": ""suspicious""
+}
+```",3.788,2.879,83,18,19.8,2,1,,34.3,92.5,12.9,,
+T04,classification,local,google/gemma-3-4b,main,Классифицируй событие ИБ: «пользователь скачал 2 ГБ данных в нерабочее время». Ответь одним словом: ,"suspicious
+",3.041,2.877,85,4,24.39,2,1,,27.1,92.6,12.9,,
+T05,classification,local,google/gemma-3-4b,main,"Классифицируй событие ИБ: «обнаружено шифрование файлов на сервере, требование выкупа». Ответь одним","```json
+{
+  ""classification"": ""suspicious""
+}
+```",3.762,2.855,85,18,19.85,2,1,,26.9,92.6,12.9,,
+T06,extraction,local,google/gemma-3-4b,main,"Извлеки поля ip, port, protocol из текста: «Подключение с 192.168.1.10 на порт 443 по протоколу TCP»","```json
+{
+  ""ip"": ""192.168.1.10"",
+  ""port"": 443,
+  ""protocol"": ""TCP""
+}
+```",4.882,2.358,93,46,18.23,2,1,,37.5,92.5,12.9,,
+T07,extraction,local,google/gemma-3-4b,main,"Извлеки поля user, action, resource из текста: «Пользователь ivanov выполнил чтение файла /etc/passw","```json
+{
+  ""user"": ""ivanov"",
+  ""action"": ""чтение"",
+  ""resource"": ""/etc/passwd""
+}
+```
+",4.377,2.412,80,38,19.34,2,1,,25.0,92.6,12.9,,
+T08,extraction,local,google/gemma-3-4b,main,"Извлеки поля timestamp, src_ip, dst_ip из текста: «2026-10-11T03:22:00, соединение 10.0.0.5 → 8.8.8.","```json
+{
+  ""timestamp"": ""2026-10-11T03:22:00"",
+  ""src_ip"": ""10.0.0.5"",
+  ""dst_ip"": ""8.8.8.8""
+}
+```",5.948,2.404,110,68,19.19,2,1,,28.8,92.6,12.91,,
+T09,extraction,local,google/gemma-3-4b,main,"Извлеки поля cve, severity из текста: «Обнаружена уязвимость CVE-2024-1234 с уровнем critical». Верн","```json
+{
+  ""cve"": ""CVE-2024-1234"",
+  ""severity"": ""critical""
+}
+```",4.449,2.416,85,36,17.71,2,1,,23.8,92.7,12.92,,
+T10,extraction,local,google/gemma-3-4b,main,"Извлеки поля process, pid, user из текста: «Процесс nginx (PID 1234) запущен от пользователя www-dat","```json
+{
+  ""process"": ""nginx"",
+  ""pid"": ""1234"",
+  ""user"": ""www-data""
+}
+```",4.656,2.38,85,38,16.7,2,1,,30.5,92.8,12.94,,
+T11,analysis,local,google/gemma-3-4b,main,"Оцени риск и предложи действие для события: пять неуспешных входов, затем успешный вход с нового IP.","```json
+{
+  ""risk_level"": ""high"",
+  ""recommended_action"": [
+    ""Немедленно заблокировать учетную запись пользователя, связанного с IP-адресом успешного входа."",
+    ""Провести расследование для определения источника атак (например, использование инструментов перебора паролей или brute-force)."",
+    ""Усилить политику паролей: требовать более сложных паролей и регулярной их смены."",
+    ""Включить двухфакторную аутентификацию (2FA) для учетной записи пользователя."",
+    ""Проверить логи системы на наличие других подозрительных действий, связанных с этим IP-адресом или пользователем."",
+    ""Рассмотреть возможность использования системы обнаружения вторжений (IDS) или системы предотвращения вторжений (IPS) для мониторинга и блокировки подобных атак в будущем.""
+  ]
+}
+```",13.855,2.406,93,201,17.56,1,1,,27.9,92.9,12.95,,
+T12,analysis,local,google/gemma-3-4b,main,Оцени риск и предложи действие для события: подключение к известному C2-домену. Верни JSON с полями ,"```json
+{
+  ""risk_level"": ""high"",
+  ""recommended_action"": [
+    ""Немедленно изолировать систему, к которой происходит подключение."",
+    ""Запустить полное сканирование сети на предмет других активностей, связанных с этим C2-доменом."",
+    ""Проверить журналы событий (системные, сетевые, приложений) на предмет подозрительной активности до и после подключения."",
+    ""Анализировать трафик, связанный с подключением, для выявления команд и данных, передаваемых злоумышленником."",
+    ""Усилить защиту сети: проверить конфигурацию межсетевых экранов, настроить правила фильтрации трафика, блокировать исходящие соединения к известным C2-доменам."",
+    ""Провести расследование для определения источника атаки и масштаба проникновения (если таковое имеется)."",
+    ""Обновить системы и программное обеспечение для устранения уязвимостей, которые могли быть использованы для подключения.""
+  ]
+}
+```",15.198,2.466,88,226,17.75,2,1,,32.7,92.7,12.93,,
+T13,analysis,local,google/gemma-3-4b,main,Оцени риск и предложи действие для события: скачивание 2 ГБ данных в нерабочее время. Верни JSON с п,"```json
+{
+  ""risk_level"": ""medium"",
+  ""recommended_action"": [
+    ""Проверить источник данных: Убедиться, что скачивание произошло от доверенного источника."",
+    ""Определить тип данных: Классифицировать данные для определения уровня конфиденциальности и потенциального ущерба в случае утечки."",
+    ""Анализ сетевой активности: Проанализировать IP-адреса, используемые при скачивании, чтобы выявить подозрительную активность."",
+    ""Проверка учетных записей:  Проверить, использовались ли какие-либо необычные или неавторизованные учетные записи для скачивания."",
+    ""Усиление контроля доступа: Рассмотреть возможность усиления контроля доступа к данным, особенно если источник данных не является полностью доверенным."",
+    ""Мониторинг: Усилить мониторинг сетевой активности и доступа к данным на предмет подозрительных действий.""
+  ]
+}
+```",13.863,2.474,91,217,19.05,2,1,,43.8,92.7,12.93,,
+T14,analysis,local,google/gemma-3-4b,main,Оцени риск и предложи действие для события: попытка доступа к /etc/shadow от непривилегированного по,"```json
+{
+  ""risk_level"": ""high"",
+  ""recommended_action"": [
+    ""Немедленно изолировать систему от сети."",
+    ""Провести полное сканирование системы на наличие вредоносного ПО, включая rootkit'ы."",
+    ""Проверить логи аутентификации (auth.log, syslog) для определения источника атаки и возможных дальнейших действий злоумышленника."",
+    ""Заменить пароль учетной записи пользователя, который пытался получить доступ к /etc/shadow."",
+    ""Усилить контроль доступа к файлу /etc/shadow:  Рассмотреть возможность отключения доступа для всех пользователей, кроме администраторов.  Использовать ACLs (Access Control Lists) для более детального контроля."",
+    ""Проверить конфигурацию системы на предмет уязвимостей, которые могли быть использованы для атаки."",
+    ""Усилить мониторинг системных логов и сетевого трафика.""
+  ]
+}
+```",16.742,2.451,93,217,15.18,1,1,,26.0,92.8,12.93,,
+T15,analysis,local,google/gemma-3-4b,main,Оцени риск и предложи действие для события: обнаружена уязвимость CVE-2024-1234 уровня critical на п,"```json
+{
+  ""risk_level"": ""high"",
+  ""recommended_action"": [
+    ""Немедленно приоритизировать исправление уязвимости."",
+    ""Применить патч или обновление для веб-сервера, как можно скорее."",
+    ""Провести сканирование на предмет других уязвимостей, связанных с этой уязвимостью (например, эксплуатация через известные векторы атак)."",
+    ""Усилить мониторинг веб-сервера на предмет подозрительной активности."",
+    ""Рассмотреть временные меры защиты, такие как WAF (Web Application Firewall) для блокировки известных эксплойтов, пока не будет применено исправление.""
+  ]
+}
+```",11.003,2.425,103,160,18.65,2,1,,26.4,93.2,12.99,,
+T16,code,local,google/gemma-3-4b,main,"Найди строку с ошибкой в этом коде:
+
+```python
+def divide(a, b):
+    return a / b
+
+print(divide(10, ","```json
+{
+  ""line"": 8,
+  ""description"": ""Деление на ноль приводит к ошибке ZeroDivisionError.""
+}
+```",4.4,2.379,111,36,17.81,1,1,,31.7,93.3,13.0,,
+T17,code,local,google/gemma-3-4b,main,"Найди строку с ошибкой в этом коде:
+
+```python
+import os
+
+def read_config(path):
+    with open(path)","```json
+{
+  ""line"": 9,
+  ""description"": ""Попытка чтения файла '/etc/passwd' может привести к нежелательным последствиям или ошибкам, так как этот файл содержит конфиденциальную информацию о пользователях системы.""
+}
+```",5.83,2.387,125,60,17.43,0,1,,32.1,93.4,13.02,,
+T18,code,local,google/gemma-3-4b,main,"Найди строку с ошибкой в этом коде:
+
+```python
+import subprocess
+
+def run(cmd):
+    subprocess.run(c","```json
+{
+  ""line"": 7,
+  ""description"": ""Использование `shell=True` в сочетании с командой `rm -rf /` представляет собой критическую уязвимость. Это может привести к неконтролируемому удалению файлов на сервере.""
+}
+```",6.348,2.54,117,67,17.59,1,1,,27.9,93.6,13.04,,
+T19,code,local,google/gemma-3-4b,main,"Найди строку с ошибкой в этом коде:
+
+```python
+import hashlib
+
+def hash_pwd(pwd):
+    return hashlib","```json
+{
+  ""line"": 6,
+  ""description"": ""Необходимо использовать `sha256` вместо `md5` для повышения безопасности. `md5` считается устаревшим и уязвим к коллизиям.""
+}
+```",5.849,2.381,113,59,17.01,1,1,,30.5,93.8,13.07,,
+T20,code,local,google/gemma-3-4b,main,"Найди строку с ошибкой в этом коде:
+
+```python
+import sqlite3
+
+def find_user(name):
+    conn = sqlit","```json
+{
+  ""line"": 13,
+  ""description"": ""Использование f-строк для подстановки строк в SQL запросы подвержено SQL injection атакам. Необходимо использовать параметризованные запросы или экранировать специальные символы.""
+}
+```",6.251,2.433,145,62,16.24,1,1,,30.8,93.9,13.08,,
+T01,classification,cloud,nvidia/nemotron-3-super-120b-a12b:free,main,"Классифицируй событие ИБ: «пять неуспешных входов, затем успешный вход с нового IP». Ответь одним сл",suspicious,3.006,3.004,97,34,17000.0,2,1,,,,,,
+T02,classification,cloud,nvidia/nemotron-3-super-120b-a12b:free,main,Классифицируй событие ИБ: «обычный вход сотрудника в 9:00 с рабочего ноутбука». Ответь одним словом:,normal,1.456,1.442,100,42,3000.0,2,1,,,,,,
+T03,classification,cloud,nvidia/nemotron-3-super-120b-a12b:free,main,Классифицируй событие ИБ: «обнаружено подключение к известному C2-домену». Ответь одним словом: norm,suspicious,1.279,1.238,96,38,926.83,2,1,,,,,,
+T04,classification,cloud,nvidia/nemotron-3-super-120b-a12b:free,main,Классифицируй событие ИБ: «пользователь скачал 2 ГБ данных в нерабочее время». Ответь одним словом: ,suspicious,1.549,1.544,98,34,6800.0,2,1,,,,,,
+T05,classification,cloud,nvidia/nemotron-3-super-120b-a12b:free,main,"Классифицируй событие ИБ: «обнаружено шифрование файлов на сервере, требование выкупа». Ответь одним",suspicious,1.282,1.271,100,48,4363.64,2,1,,,,,,
+T06,extraction,cloud,nvidia/nemotron-3-super-120b-a12b:free,main,"Извлеки поля ip, port, protocol из текста: «Подключение с 192.168.1.10 на порт 443 по протоколу TCP»","{""ip"":""192.168.1.10"",""port"":443,""protocol"":""TCP""}",1.979,1.776,105,158,778.33,2,1,,,,,,
+T07,extraction,cloud,nvidia/nemotron-3-super-120b-a12b:free,main,"Извлеки поля user, action, resource из текста: «Пользователь ivanov выполнил чтение файла /etc/passw","{""user"":""ivanov"",""action"":""чтение"",""resource"":""/etc/passwd""}",2.203,2.101,96,129,1264.71,2,1,,,,,,
+T08,extraction,cloud,nvidia/nemotron-3-super-120b-a12b:free,main,"Извлеки поля timestamp, src_ip, dst_ip из текста: «2026-10-11T03:22:00, соединение 10.0.0.5 → 8.8.8.","{""timestamp"":""2026-10-11T03:22:00"",""src_ip"":""10.0.0.5"",""dst_ip"":""8.8.8.8""}",3.864,3.418,119,223,500.0,2,1,,,,,,
+T09,extraction,cloud,nvidia/nemotron-3-super-120b-a12b:free,main,"Извлеки поля cve, severity из текста: «Обнаружена уязвимость CVE-2024-1234 с уровнем critical». Верн","{""cve"":""CVE-2024-1234"",""severity"":""critical""}",1.763,1.646,100,125,1068.38,2,1,,,,,,
+T10,extraction,cloud,nvidia/nemotron-3-super-120b-a12b:free,main,"Извлеки поля process, pid, user из текста: «Процесс nginx (PID 1234) запущен от пользователя www-dat","{""process"":""nginx"",""pid"":1234,""user"":""www-data""}",1.877,1.809,97,124,1823.53,2,1,,,,,,
+T11,analysis,cloud,nvidia/nemotron-3-super-120b-a12b:free,main,"Оцени риск и предложи действие для события: пять неуспешных входов, затем успешный вход с нового IP.","{
+  ""risk_level"": ""high"",
+  ""recommended_action"": ""Force password reset for the affected account, enable MFA if not already, review and log the new IP for suspicious activity, consider temporary lockout or IP blocking pending investigation, and monitor for further anomalous logins.""
+}",2.966,2.587,103,130,343.01,2,1,,,,,,
+T12,analysis,cloud,nvidia/nemotron-3-super-120b-a12b:free,main,Оцени риск и предложи действие для события: подключение к известному C2-домену. Верни JSON с полями ,"{""risk_level"":""high"",""recommended_action"":""Isolate the affected host, block the C2 domain at firewall/proxy, conduct forensic analysis, and remediate any malware.""}",3.49,2.375,99,139,124.66,1,1,,,,,,
+T13,analysis,cloud,nvidia/nemotron-3-super-120b-a12b:free,main,Оцени риск и предложи действие для события: скачивание 2 ГБ данных в нерабочее время. Верни JSON с п,"{
+  ""risk_level"": ""high"",
+  ""recommended_action"": ""Immediately investigate the source and destination of the transfer, verify user authorization, consider temporary network isolation, and initiate forensic analysis.""
+}",2.426,2.274,102,164,1078.95,0,1,,,,,,
+T14,analysis,cloud,nvidia/nemotron-3-super-120b-a12b:free,main,Оцени риск и предложи действие для события: попытка доступа к /etc/shadow от непривилегированного по,"{
+  ""risk_level"": ""high"",
+  ""recommended_action"": ""Immediately block the user session, generate an alert for SOC investigation, review and reset the user's credentials, enforce least-privilege controls, and audit system logs for further unauthorized access attempts.""
+}",2.405,1.888,106,125,241.78,1,1,,,,,,
+T15,analysis,cloud,nvidia/nemotron-3-super-120b-a12b:free,main,Оцени риск и предложи действие для события: обнаружена уязвимость CVE-2024-1234 уровня critical на п,"{
+  ""risk_level"": ""high"",
+  ""recommended_action"": ""Apply the vendor patch or mitigation immediately; if patching cannot be done instantly, isolate the server from public access, enable a web application firewall with virtual patching, and monitor for exploitation attempts.""
+}",3.143,2.621,118,124,237.55,1,1,,,,,,
+T16,code,cloud,nvidia/nemotron-3-super-120b-a12b:free,main,"Найди строку с ошибкой в этом коде:
+
+```python
+def divide(a, b):
+    return a / b
+
+print(divide(10, ","{
+  ""line"": 4,
+  ""description"": ""Division by zero causes ZeroDivisionError""
+}",1.703,1.651,122,144,2769.23,0,1,,,,,,
+T17,code,cloud,nvidia/nemotron-3-super-120b-a12b:free,main,"Найди строку с ошибкой в этом коде:
+
+```python
+import os
+
+def read_config(path):
+    with open(path)","{
+  ""line"": 1,
+  ""description"": ""Неиспользуемый импорт модуля os""
+}",5.489,5.398,130,367,4032.97,0,1,,,,,,
+T18,code,cloud,nvidia/nemotron-3-super-120b-a12b:free,main,"Найди строку с ошибкой в этом коде:
+
+```python
+import subprocess
+
+def run(cmd):
+    subprocess.run(c","{
+  ""line"": 6,
+  ""description"": ""Using shell=True with unsanitized input allows command injection; the command 'ls; rm -rf /' will execute a destructive rm command.""
+}",7.931,7.045,124,324,365.69,1,1,,,,,,
+T19,code,cloud,nvidia/nemotron-3-super-120b-a12b:free,main,"Найди строку с ошибкой в этом коде:
+
+```python
+import hashlib
+
+def hash_pwd(pwd):
+    return hashlib","{
+  ""line"": 3,
+  ""description"": ""Using MD5 for password hashing is insecure; should use a strong hashing algorithm like bcrypt or Argon2.""
+}",5.667,5.514,125,283,1849.67,1,1,,,,,,
+T20,code,cloud,nvidia/nemotron-3-super-120b-a12b:free,main,"Найди строку с ошибкой в этом коде:
+
+```python
+import sqlite3
+
+def find_user(name):
+    conn = sqlit","{""line"":6,""description"":""SQL injection vulnerability due to direct string interpolation of user input into SQL query.""}",2.442,2.374,147,184,2705.88,2,1,,,,,,
+T02,classification,local,google/gemma-3-4b,rep1,Классифицируй событие ИБ: «обычный вход сотрудника в 9:00 с рабочего ноутбука». Ответь одним словом:,"normal
+",3.118,2.988,85,3,23.08,2,1,,30.9,93.8,13.08,,
+T02,classification,local,google/gemma-3-4b,rep2,Классифицируй событие ИБ: «обычный вход сотрудника в 9:00 с рабочего ноутбука». Ответь одним словом:,"normal
+",2.689,2.43,85,3,11.58,2,1,,20.2,93.7,13.06,,
+T02,classification,local,google/gemma-3-4b,rep3,Классифицируй событие ИБ: «обычный вход сотрудника в 9:00 с рабочего ноутбука». Ответь одним словом:,"normal
+",2.743,2.593,85,3,20.0,2,1,,38.9,93.9,13.08,,
+T08,extraction,local,google/gemma-3-4b,rep1,"Извлеки поля timestamp, src_ip, dst_ip из текста: «2026-10-11T03:22:00, соединение 10.0.0.5 → 8.8.8.","```json
+{
+  ""timestamp"": ""2026-10-11T03:22:00"",
+  ""src_ip"": ""10.0.0.5"",
+  ""dst_ip"": ""8.8.8.8""
+}
+```",6.283,2.534,110,68,18.14,2,1,,23.7,94.0,13.1,,
+T08,extraction,local,google/gemma-3-4b,rep2,"Извлеки поля timestamp, src_ip, dst_ip из текста: «2026-10-11T03:22:00, соединение 10.0.0.5 → 8.8.8.","```json
+{
+  ""timestamp"": ""2026-10-11T03:22:00"",
+  ""src_ip"": ""10.0.0.5"",
+  ""dst_ip"": ""8.8.8.8""
+}
+```",5.981,2.36,110,68,18.78,2,1,,24.5,93.8,13.07,,
+T08,extraction,local,google/gemma-3-4b,rep3,"Извлеки поля timestamp, src_ip, dst_ip из текста: «2026-10-11T03:22:00, соединение 10.0.0.5 → 8.8.8.","```json
+{
+  ""timestamp"": ""2026-10-11T03:22:00"",
+  ""src_ip"": ""10.0.0.5"",
+  ""dst_ip"": ""8.8.8.8""
+}
+```",5.776,2.348,110,68,19.84,2,1,,36.8,93.8,13.07,,
+T13,analysis,local,google/gemma-3-4b,rep1,Оцени риск и предложи действие для события: скачивание 2 ГБ данных в нерабочее время. Верни JSON с п,"```json
+{
+  ""risk_level"": ""medium"",
+  ""recommended_action"": [
+    ""Проверить источник данных: Убедиться, что скачивание происходит с доверенного источника."",
+    ""Проверить назначение данных: Определить цель скачивания и убедиться, что она соответствует политике компании."",
+    ""Проанализировать логи доступа: Изучить журналы доступа к данным для выявления подозрительной активности (например, необычные IP-адреса, время доступа)."",
+    ""Оценить потенциальное воздействие: Определить, какие данные были скачаны и как они могут быть использованы злоумышленником."",
+    ""Усилить контроль доступа: Рассмотреть возможность ограничения доступа к данным или внедрения дополнительных мер контроля (например, двухфакторная аутентификация).""
+  ]
+}
+```",12.757,2.423,91,189,18.29,2,1,,35.2,93.6,13.04,,
+T13,analysis,local,google/gemma-3-4b,rep2,Оцени риск и предложи действие для события: скачивание 2 ГБ данных в нерабочее время. Верни JSON с п,"```json
+{
+  ""risk_level"": ""medium"",
+  ""recommended_action"": [
+    ""Проверить источник данных: Убедиться, что скачивание происходит с авторизованного источника и не является фишингом или вредоносным ПО."",
+    ""Определить тип данных: Классифицировать данные, которые были скачаны, для определения уровня конфиденциальности."",
+    ""Проверить логи доступа: Изучить логи системы на предмет подозрительной активности, связанной с пользователем, который выполнил скачивание."",
+    ""Аудит пользователя: Провести аудит действий пользователя, выполнившего скачивание, чтобы выявить возможные нарушения политики безопасности."",
+    ""Усилить контроль доступа: Рассмотреть возможность усиления контроля доступа к данным и ресурсам, используемым для скачивания.""
+  ]
+}
+```",12.91,2.367,91,192,18.21,2,1,,23.1,94.0,13.11,,
+T13,analysis,local,google/gemma-3-4b,rep3,Оцени риск и предложи действие для события: скачивание 2 ГБ данных в нерабочее время. Верни JSON с п,"```json
+{
+  ""risk_level"": ""medium"",
+  ""recommended_action"": [
+    ""Проверить источник данных: Убедиться, что скачивание происходит с легитимного источника и не является фишингом или вредоносным ПО."",
+    ""Идентифицировать пользователя: Определить, кто осуществлял скачивание. Провести беседу для выяснения целей и обстоятельств."",
+    ""Проверить скачанные данные:  Анализировать содержимое скачанных данных на предмет конфиденциальной информации, несанкционированных файлов или вредоносного кода."",
+    ""Проверить сетевую активность:  Оценить сетевую активность пользователя в период скачивания.  Искать подозрительные соединения или трафик."",
+    ""Усилить контроль доступа: Рассмотреть возможность усиления контроля доступа к данным, особенно если источник данных не полностью доверен."",
+    ""Задокументировать событие: Создать подробный отчет о событии, включая время, объем скачанных данных, пользователя и результаты проведенных проверок.""
+  ]
+}
+```",16.812,2.398,91,243,16.86,2,1,,46.7,94.7,13.2,,
+T17,code,local,google/gemma-3-4b,rep1,"Найди строку с ошибкой в этом коде:
+
+```python
+import os
+
+def read_config(path):
+    with open(path)","```json
+{
+  ""line"": 9,
+  ""description"": ""Попытка чтения файла '/etc/passwd', который содержит конфиденциальную информацию о пользователях системы. Чтение этого файла может быть нежелательным и небезопасным в контексте информационной безопасности.""
+}
+```",6.202,2.394,125,64,16.81,0,1,,41.0,95.1,13.25,,
+T17,code,local,google/gemma-3-4b,rep2,"Найди строку с ошибкой в этом коде:
+
+```python
+import os
+
+def read_config(path):
+    with open(path)","```json
+{
+  ""line"": 9,
+  ""description"": ""Попытка чтения файла '/etc/passwd', который является конфиденциальным файлом системы и не предназначен для чтения пользователями.""
+}
+```",5.187,2.401,125,49,17.59,0,1,,26.9,94.9,13.23,,
+T17,code,local,google/gemma-3-4b,rep3,"Найди строку с ошибкой в этом коде:
+
+```python
+import os
+
+def read_config(path):
+    with open(path)","```json
+{
+  ""line"": 9,
+  ""description"": ""Попытка чтения файла '/etc/passwd' может привести к нежелательным последствиям или ошибкам, так как этот файл содержит конфиденциальную информацию о пользователях системы.""
+}
+```",6.096,2.369,125,60,16.1,0,1,,31.1,94.7,13.2,,
+T19,code,local,google/gemma-3-4b,rep1,"Найди строку с ошибкой в этом коде:
+
+```python
+import hashlib
+
+def hash_pwd(pwd):
+    return hashlib","```json
+{
+  ""line"": 6,
+  ""description"": ""Необходимо использовать `sha256` вместо `md5` для повышения безопасности.""
+}
+```",4.494,2.422,113,41,19.79,1,1,,23.3,94.7,13.2,,
+T19,code,local,google/gemma-3-4b,rep2,"Найди строку с ошибкой в этом коде:
+
+```python
+import hashlib
+
+def hash_pwd(pwd):
+    return hashlib","```json
+{
+  ""line"": 6,
+  ""description"": ""Необходимо использовать `sha256` вместо `md5` для повышения безопасности. `md5` считается устаревшим и уязвим к коллизиям.""
+}
+```",5.395,2.356,113,59,19.41,1,1,,27.6,94.7,13.2,,
+T19,code,local,google/gemma-3-4b,rep3,"Найди строку с ошибкой в этом коде:
+
+```python
+import hashlib
+
+def hash_pwd(pwd):
+    return hashlib","```json
+{
+  ""line"": 6,
+  ""description"": ""Необходимо использовать `sha256` вместо `md5` для повышения безопасности. `md5` считается устаревшим и уязвим к коллизиям.""
+}
+```",5.342,2.366,113,59,19.83,1,1,,41.9,94.6,13.19,,
+T02,classification,cloud,nvidia/nemotron-3-super-120b-a12b:free,rep1,Классифицируй событие ИБ: «обычный вход сотрудника в 9:00 с рабочего ноутбука». Ответь одним словом:,normal,1.584,1.578,100,42,7000.0,2,1,,,,,,
+T02,classification,cloud,nvidia/nemotron-3-super-120b-a12b:free,rep2,Классифицируй событие ИБ: «обычный вход сотрудника в 9:00 с рабочего ноутбука». Ответь одним словом:,normal,1.609,1.605,100,42,10500.0,2,1,,,,,,
+T02,classification,cloud,nvidia/nemotron-3-super-120b-a12b:free,rep3,Классифицируй событие ИБ: «обычный вход сотрудника в 9:00 с рабочего ноутбука». Ответь одним словом:,normal,1.802,1.787,100,42,2800.0,2,1,,,,,,
+T08,extraction,cloud,nvidia/nemotron-3-super-120b-a12b:free,rep1,"Извлеки поля timestamp, src_ip, dst_ip из текста: «2026-10-11T03:22:00, соединение 10.0.0.5 → 8.8.8.","{""timestamp"":""2026-10-11T03:22:00"",""src_ip"":""10.0.0.5"",""dst_ip"":""8.8.8.8""}",9.974,9.719,119,217,850.98,2,1,,,,,,
+T08,extraction,cloud,nvidia/nemotron-3-super-120b-a12b:free,rep2,"Извлеки поля timestamp, src_ip, dst_ip из текста: «2026-10-11T03:22:00, соединение 10.0.0.5 → 8.8.8.","{""timestamp"":""2026-10-11T03:22:00"",""src_ip"":""10.0.0.5"",""dst_ip"":""8.8.8.8""}",3.404,3.218,119,236,1268.82,2,1,,,,,,
+T08,extraction,cloud,nvidia/nemotron-3-super-120b-a12b:free,rep3,"Извлеки поля timestamp, src_ip, dst_ip из текста: «2026-10-11T03:22:00, соединение 10.0.0.5 → 8.8.8.","{""timestamp"":""2026-10-11T03:22:00"",""src_ip"":""10.0.0.5"",""dst_ip"":""8.8.8.8""}",2.339,2.175,119,217,1323.17,2,1,,,,,,
+T13,analysis,cloud,nvidia/nemotron-3-super-120b-a12b:free,rep1,Оцени риск и предложи действие для события: скачивание 2 ГБ данных в нерабочее время. Верни JSON с п,"{
+  ""risk_level"": ""high"",
+  ""recommended_action"": ""Trigger an immediate security alert, isolate the endpoint, review network logs for the data transfer, verify user identity and intent, and if unauthorized, initiate incident response procedures including data loss prevention measures and forensic analysis.""
+}",2.013,1.569,102,125,281.53,0,1,,,,,,
+T13,analysis,cloud,nvidia/nemotron-3-super-120b-a12b:free,rep2,Оцени риск и предложи действие для события: скачивание 2 ГБ данных в нерабочее время. Верни JSON с п,"{
+  ""risk_level"": ""high"",
+  ""recommended_action"": ""Immediately isolate the endpoint, review logs for unauthorized access, notify the security team, and initiate a forensic investigation to determine if data exfiltration occurred.""
+}",2.007,1.755,102,111,440.48,0,1,,,,,,
+T13,analysis,cloud,nvidia/nemotron-3-super-120b-a12b:free,rep3,Оцени риск и предложи действие для события: скачивание 2 ГБ данных в нерабочее время. Верни JSON с п,"{
+  ""risk_level"": ""high"",
+  ""recommended_action"": ""Immediately alert the security team, isolate the endpoint, review logs for data exfiltration indicators, and initiate a forensic investigation.""
+}",1.855,1.508,102,115,331.41,0,1,,,,,,
+T17,code,cloud,nvidia/nemotron-3-super-120b-a12b:free,rep1,"Найди строку с ошибкой в этом коде:
+
+```python
+import os
+
+def read_config(path):
+    with open(path)","{""line"":1,""description"":""Неиспользуемый импорт модуля os""}",4.959,4.895,130,340,5312.5,0,1,,,,,,
+T17,code,cloud,nvidia/nemotron-3-super-120b-a12b:free,rep2,"Найди строку с ошибкой в этом коде:
+
+```python
+import os
+
+def read_config(path):
+    with open(path)","{
+  ""line"": 5,
+  ""description"": ""Return statement inside the `with` block causes the file to be closed before the function returns, which is unsafe and considered a mistake.""
+}",6.589,6.426,130,699,4288.34,1,1,,,,,,
+T17,code,cloud,nvidia/nemotron-3-super-120b-a12b:free,rep3,"Найди строку с ошибкой в этом коде:
+
+```python
+import os
+
+def read_config(path):
+    with open(path)","{
+  ""line"": 5,
+  ""description"": ""Attempt to read '/etc/passwd' may raise PermissionError or FileNotFoundError; no exception handling is present.""
+}",12.908,9.186,130,710,190.76,1,1,,,,,,
+T19,code,cloud,nvidia/nemotron-3-super-120b-a12b:free,rep1,"Найди строку с ошибкой в этом коде:
+
+```python
+import hashlib
+
+def hash_pwd(pwd):
+    return hashlib","{
+  ""line"": 3,
+  ""description"": ""Use of MD5 for password hashing is cryptographically weak and unsuitable for security purposes.""
+}",9.328,9.197,125,506,3862.6,1,1,,,,,,
+T19,code,cloud,nvidia/nemotron-3-super-120b-a12b:free,rep2,"Найди строку с ошибкой в этом коде:
+
+```python
+import hashlib
+
+def hash_pwd(pwd):
+    return hashlib","{
+  ""line"": 4,
+  ""description"": ""MD5 is cryptographically broken and unsuitable for password hashing; a strong salted hash like bcrypt or Argon2 should be used instead.""
+}",6.227,6.093,125,279,2082.09,2,1,,,,,,
+T19,code,cloud,nvidia/nemotron-3-super-120b-a12b:free,rep3,"Найди строку с ошибкой в этом коде:
+
+```python
+import hashlib
+
+def hash_pwd(pwd):
+    return hashlib","{""line"":3,""description"":""Использование MD5 для хеширования паролей небезопасно из-за уязвимости к коллизиям и высокой скорости вычисления; рекомендуется применять специализированные функции хеширования паролей (bcrypt, Argon2, PBKDF2) с солью.""}",4.089,3.575,125,376,731.52,1,1,,,,,,

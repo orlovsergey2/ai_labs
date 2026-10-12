@@ -1,0 +1,8 @@
+{
+  "avg_input_tokens": 111.8,
+  "avg_output_tokens": 199.9,
+  "cost_per_request_usd": 0.0,
+  "cost_1000_usd": 0.0,
+  "cost_100000_usd": 0.0,
+  "n_requests_evaluated": 1000
+}

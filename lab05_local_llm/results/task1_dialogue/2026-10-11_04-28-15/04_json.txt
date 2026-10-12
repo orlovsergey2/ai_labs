@@ -1,0 +1,9 @@
+```json
+[
+  {
+    "risk_level": "medium",
+    "reason": "Five failed login attempts followed by a successful login from a new IP address is a strong indicator of potential brute-force attack or account takeover attempt. The initial failed attempts suggest an attacker is attempting to guess credentials, while the subsequent successful login confirms compromise.",
+    "recommended_action": "Immediately investigate the user account involved.  Reset the password immediately. Investigate the source IP address of the successful login – block it if malicious. Monitor the account for further suspicious activity. Review security logs for any other related events or compromised accounts. Consider implementing multi-factor authentication."
+  }
+]
+```

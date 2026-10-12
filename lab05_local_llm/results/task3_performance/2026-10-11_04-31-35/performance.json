@@ -1,0 +1,49 @@
+{
+  "model": "google/gemma-3-4b",
+  "prompt": "Перечисли 5 принципов информационной безопасности и кратко поясни каждый.",
+  "first_run_s": 18.899,
+  "avg_repeats_s": 22.343,
+  "difference_s": -3.444,
+  "runs": [
+    {
+      "run": 1,
+      "type": "первый",
+      "elapsed_s": 18.899,
+      "completion_tokens": 315,
+      "tokens_per_s": 16.67,
+      "finish_reason": "stop"
+    },
+    {
+      "run": 2,
+      "type": "повторный",
+      "elapsed_s": 19.374,
+      "completion_tokens": 335,
+      "tokens_per_s": 17.29,
+      "finish_reason": "stop"
+    },
+    {
+      "run": 3,
+      "type": "повторный",
+      "elapsed_s": 20.62,
+      "completion_tokens": 362,
+      "tokens_per_s": 17.56,
+      "finish_reason": "stop"
+    },
+    {
+      "run": 4,
+      "type": "повторный",
+      "elapsed_s": 23.823,
+      "completion_tokens": 417,
+      "tokens_per_s": 17.5,
+      "finish_reason": "stop"
+    },
+    {
+      "run": 5,
+      "type": "повторный",
+      "elapsed_s": 25.556,
+      "completion_tokens": 346,
+      "tokens_per_s": 13.54,
+      "finish_reason": "stop"
+    }
+  ]
+}

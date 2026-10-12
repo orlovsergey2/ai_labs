@@ -1,0 +1,6 @@
+run,type,elapsed_s,completion_tokens,tokens_per_s,finish_reason
+1,первый,18.899,315,16.67,stop
+2,повторный,19.374,335,17.29,stop
+3,повторный,20.62,362,17.56,stop
+4,повторный,23.823,417,17.5,stop
+5,повторный,25.556,346,13.54,stop

@@ -1,0 +1,8 @@
+```json
+{
+  "risk_level": "low",
+  "category": "User Behavior",
+  "reason": "Normal user activity during working hours. No unusual patterns or indicators of compromise.",
+  "recommended_action": "Monitor for deviations from established baseline behavior."
+}
+```

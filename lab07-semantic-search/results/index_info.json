@@ -1,0 +1,7 @@
+{
+  "model": "intfloat/multilingual-e5-small",
+  "n_docs": 35,
+  "dim": 384,
+  "build_time_s": 1.565,
+  "normalized": true
+}

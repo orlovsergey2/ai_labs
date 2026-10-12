@@ -1,0 +1,2 @@
+k,n_questions,recall_at_k,mrr,avg_time_s,refusal_rate,citations_valid,citations_invalid,answers_with_invalid_citations,avg_citation_coverage
+4,15,0.0,0.0,3.68,0.0,11,0,0,1.0

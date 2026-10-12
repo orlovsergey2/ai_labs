@@ -1,0 +1,7 @@
+```json
+{
+  "risk_level": "medium",
+  "reason": "Five consecutive failed login attempts followed by a successful login from a new IP address is a strong indicator of potential brute-force attack or account takeover. The unusual pattern suggests an attacker may be attempting to guess credentials.",
+  "recommended_action": "Immediately investigate the user account that triggered this event. Reset the password for that account. Monitor the account and related logs for further suspicious activity. Investigate the new IP address – is it legitimate? Implement or strengthen multi-factor authentication (MFA). Consider rate limiting login attempts."
+}
+```

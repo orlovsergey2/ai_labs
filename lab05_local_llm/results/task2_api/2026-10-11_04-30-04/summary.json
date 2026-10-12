@@ -1,0 +1,20 @@
+{
+  "prompt": "Объясни принцип наименьших привилегий в ИБ.",
+  "model": "google/gemma-3-4b",
+  "results": [
+    {
+      "method": "openai",
+      "elapsed_s": 29.865,
+      "completion_tokens": 500,
+      "finish_reason": "length",
+      "tokens_per_s": 16.74
+    },
+    {
+      "method": "requests",
+      "elapsed_s": 33.999,
+      "completion_tokens": 500,
+      "finish_reason": "length",
+      "tokens_per_s": 14.71
+    }
+  ]
+}

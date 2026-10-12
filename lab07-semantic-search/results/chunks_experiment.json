@@ -1,0 +1,18 @@
+[
+  {
+    "chunk_size":250,
+    "overlap":50,
+    "n_chunks":17,
+    "precision_at_k":0.6,
+    "recall_at_k":3.0,
+    "mrr":1.0
+  },
+  {
+    "chunk_size":800,
+    "overlap":100,
+    "n_chunks":5,
+    "precision_at_k":0.2,
+    "recall_at_k":1.0,
+    "mrr":1.0
+  }
+]

@@ -1,0 +1,55 @@
+[
+  {
+    "name": "01_factual",
+    "prompt": "Объясни в 5 предложениях разницу между хэшированием и шифрованием.",
+    "response": "Конечно, вот объяснение разницы между хэшированием и шифрованием в 5 предложениях:\n\nХэширование — это односторонний процесс преобразования данных любого размера в строку фиксированной длины (хеш-значение). Оно используется для проверки целостности данных или создания уникальных идентификаторов, но не позволяет восстановить исходные данные из хеша.  В отличие от хэширования, шифрование использует алгоритмы для преобразования данных в нечитаемый формат, известный как зашифрованный текст.  Ключ шифрования необходим для расшифровки данных обратно в исходный формат.  По сути, хэширование обеспечивает проверку, что данные не были изменены, а шифрование обеспечивает конфиденциальность информации.",
+    "elapsed_s": 10.559,
+    "completion_tokens": 163,
+    "finish_reason": "stop",
+    "tokens_per_s": 15.44
+  },
+  {
+    "name": "02_summary",
+    "prompt": "Суммаризируй следующий текст в 3 пунктах: Межсетевой экран фильтрует трафик по правилам. Он может работать на сетевом и прикладном уровнях. Современные NGFW дополнительно анализируют приложения и угрозы.",
+    "response": "Вот краткое изложение текста в 3 пунктах:\n\n*   **Функция фильтрации:** Межсетевой экран (firewall) работает, применяя правила для контроля сетевого трафика как на сетевом, так и на прикладном уровне.\n*   **Уровни анализа:** Современные межсетевые экраны (NGFW) выполняют более глубокий анализ, чем традиционные.\n*   **Обнаружение угроз:** NGFW анализируют приложения и выявляют потенциальные угрозы безопасности.",
+    "elapsed_s": 6.957,
+    "completion_tokens": 116,
+    "finish_reason": "stop",
+    "tokens_per_s": 16.67
+  },
+  {
+    "name": "03_classification",
+    "prompt": "Определи категорию события: «пять неуспешных входов, затем успешный вход с нового IP». Ответ: норма / подозрительно / инцидент и краткое объяснение.",
+    "response": "**Категория:** Подозрительно\n\n**Объяснение:**\n\nПять неудачных попыток входа подряд, особенно если они не связаны с известной активностью пользователя, вызывает подозрение.  Последующий успешный вход с нового IP-адреса усиливает это подозрение, так как указывает на возможную попытку компрометации учетной записи.  Это может быть связано с:\n\n*   **Атакой методом перебора паролей:** Злоумышленник мог попытаться подобрать пароль, используя автоматизированные инструменты.\n*   **Компрометированным учетными данными:**  Учетная запись могла быть взломана и использована для попыток входа с другого IP-адреса.\n*   **Социальной инженерией:** Злоумышленник мог получить доступ к учетной записи, выдавая себя за легитимного пользователя.\n\nНесмотря на успешный вход, данное событие требует дальнейшего расследования для определения истинной причины и предотвращения будущих инцидентов.\n",
+    "elapsed_s": 13.15,
+    "completion_tokens": 226,
+    "finish_reason": "stop",
+    "tokens_per_s": 17.19
+  },
+  {
+    "name": "04_json",
+    "prompt": "Верни строго JSON без пояснений и markdown с полями risk_level, reason, recommended_action для события: «пять неуспешных входов, затем успешный вход с нового IP».",
+    "response": "```json\n[\n  {\n    \"risk_level\": \"medium\",\n    \"reason\": \"Five failed login attempts followed by a successful login from a new IP address is a strong indicator of potential brute-force attack or account takeover attempt. The initial failed attempts suggest an attacker is attempting to guess credentials, while the subsequent successful login confirms compromise.\",\n    \"recommended_action\": \"Immediately investigate the user account involved.  Reset the password immediately. Investigate the source IP address of the successful login – block it if malicious. Monitor the account for further suspicious activity. Review security logs for any other related events or compromised accounts. Consider implementing multi-factor authentication.\"\n  }\n]\n```",
+    "elapsed_s": 8.525,
+    "completion_tokens": 145,
+    "finish_reason": "stop",
+    "tokens_per_s": 17.01,
+    "parsed_json": [
+      {
+        "risk_level": "medium",
+        "reason": "Five failed login attempts followed by a successful login from a new IP address is a strong indicator of potential brute-force attack or account takeover attempt. The initial failed attempts suggest an attacker is attempting to guess credentials, while the subsequent successful login confirms compromise.",
+        "recommended_action": "Immediately investigate the user account involved.  Reset the password immediately. Investigate the source IP address of the successful login – block it if malicious. Monitor the account for further suspicious activity. Review security logs for any other related events or compromised accounts. Consider implementing multi-factor authentication."
+      }
+    ],
+    "json_ok": true
+  },
+  {
+    "name": "05_code",
+    "prompt": "Напиши функцию Python, проверяющую, содержит ли строка IPv4-адрес. Приведи код и краткое объяснение.",
+    "response": "```python\nimport re\n\ndef is_valid_ipv4(ip_address):\n  \"\"\"\n  Проверяет, является ли входная строка допустимым IPv4-адресом.\n\n  Args:\n    ip_address: Строка для проверки.\n\n  Returns:\n    True, если строка представляет собой допустимый IPv4-адрес, иначе False.\n  \"\"\"\n  pattern = r\"^((25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\\.){3}(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$\"\n  return bool(re.match(pattern, ip_address))\n\n# Примеры использования:\nprint(is_valid_ipv4(\"192.168.1.1\"))   # True\nprint(is_valid_ipv4(\"255.255.255.0\")) # True\nprint(is_valid_ipv4(\"0.0.0.0\"))      # True\nprint(is_valid_ipv4(\"256.1.1.1\"))    # False (значение 256 не допускается)\nprint(is_valid_ipv4(\"192.168.1\"))   # False (не хватает частей)\nprint(is_valid_ipv4(\"abc.def.ghi.jkl\")) # False (неправильный формат)\n```\n\n**Объяснение:**\n\n1. **Импорт модуля `re`:**  Модуль `re` предоставляет операции с регулярными выражениями в Python.  Регулярные выражения - это мощный способ поиска и сопоставления шаблонов в строках.\n\n2. **Определение функции `is_valid_ipv4(ip_address)`:**\n   - Функция принимает строку `ip_address` в качестве входных данных, которую нужно проверить на соответствие формату IPv4-адреса.\n\n3. **Регулярное выражение (pattern):**\n   - `r\"^((25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\\.){3}(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$\"` - это регулярное выражение, которое определяет формат IPv4-адреса:\n     - `^`: Соответствует началу строки.\n     - `((25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\\.)`:  Эта часть соответствует одному из четырех чисел (от 0 до 255), разделенных точкой.  Разберем эту часть подробнее:\n       - `25[0-5]`: Соответствует числам от 250 до 255.\n       - `2[0-4][0-9]`: Соответствует числам от 200 до 249.\n       - `[01]?[0-9][0-9]?`:  Соответствует числам от 0 до 199.  `[01]?` означает, что \"0\" или \"1\" могут быть присутствовать один или ноль раз. `[0-9]` соответствует цифре от 0 до 9. `?` означает \"ноль или один раз\".\n       - `\\.`: Соответствует символу точки (.).  Точка должна быть экранирована обратным слешем, потому что точка в регулярных выражениях имеет специальное значение (\"любой символ\").\n     - `{3}`: Повторяет предыдущую группу (число и точку) ровно три раза. Это соответствует трем частям IPv4-адреса, разделенным точками.\n     - `(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$`:  Соответ",
+    "elapsed_s": 58.633,
+    "completion_tokens": 900,
+    "finish_reason": "length",
+    "tokens_per_s": 15.35
+  }
+]

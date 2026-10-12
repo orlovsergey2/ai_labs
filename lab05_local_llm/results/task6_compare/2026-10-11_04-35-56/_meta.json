@@ -1,0 +1,21 @@
+{
+  "timestamp": "2026-10-11T04:35:56",
+  "model": "google/gemma-3-4b",
+  "os": "Windows-10-10.0.19045-SP0",
+  "python": "3.14.3",
+  "cpu": "AMD64 Family 23 Model 24 Stepping 1, AuthenticAMD",
+  "cpu_count": 8,
+  "ram_gb": 13.94,
+  "models": [
+    "google/gemma-3-4b",
+    "qwen3-4b-instruct-2507"
+  ],
+  "prompts": [
+    "01_factual",
+    "02_summary",
+    "03_classification",
+    "04_json",
+    "05_code"
+  ],
+  "event": "пять неуспешных входов, затем успешный вход с нового IP"
+}

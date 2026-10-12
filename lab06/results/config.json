@@ -1,0 +1,20 @@
+{
+  "local_model": "google/gemma-3-4b",
+  "local_think": false,
+  "cloud_model": "nvidia/nemotron-3-super-120b-a12b:free",
+  "temperature": 0.2,
+  "max_tokens": 4000,
+  "price_input_per_1m_usd": 0.0,
+  "price_output_per_1m_usd": 0.0,
+  "cloud_pause_s": 4.0,
+  "max_attempts": 5,
+  "repeat_test_ids": [
+    "T02",
+    "T08",
+    "T13",
+    "T17",
+    "T19"
+  ],
+  "repeat_count": 3,
+  "timestamp": "2026-10-11 22:35:49"
+}
