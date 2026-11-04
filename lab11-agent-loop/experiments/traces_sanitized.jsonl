@@ -1,0 +1,4 @@
+{"task_id": "T1", "round": 1, "tool": "get_incident", "args": "{\"incident_id\":\"INC-101\"}", "result_status": "invalid_arguments"}
+{"task_id": "T1", "round": 1, "tool": "lookup_ip", "args": "{\"ip\":\"192.168.1.5\"}", "result_status": "invalid_arguments"}
+{"task_id": "T1", "round": 1, "tool": "search_knowledge", "args": "{\"topic\":\"triage\"}", "result_status": "invalid_arguments"}
+{"task_id": "T1", "status": "completed", "rounds": 2, "calls": 3, "latency_s": 28.54, "error_detail": ""}

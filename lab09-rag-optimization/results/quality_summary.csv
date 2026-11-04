@@ -1,0 +1,4 @@
+config,chunk_size,overlap,top_k,mode,avg_correctness,grounded_pct,citation_valid_pct,refusal_pct
+base (600/100/k4/dense),600,100,4,dense,1.07,40.0,100.0,100.0
+large chunk (1200/100/k4/dense),1200,100,4,dense,1.07,40.0,100.0,100.0
+hybrid (600/100/k4/hybrid),600,100,4,hybrid,1.07,40.0,100.0,100.0

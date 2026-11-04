@@ -1,0 +1,8 @@
+{"config": [300, 100, 4, "dense"], "metrics": {"chunk_size": 300, "overlap": 100, "top_k": 4, "mode": "dense", "hit_at_k": 1, "recall_at_k": 1.0, "mrr": 1.0, "avg_context_chars": 1105.5, "avg_search_time_ms": 39.31}}
+{"config": [600, 100, 4, "dense"], "metrics": {"chunk_size": 600, "overlap": 100, "top_k": 4, "mode": "dense", "hit_at_k": 1, "recall_at_k": 1.0, "mrr": 1.0, "avg_context_chars": 1836.1, "avg_search_time_ms": 39.94}}
+{"config": [1200, 100, 4, "dense"], "metrics": {"chunk_size": 1200, "overlap": 100, "top_k": 4, "mode": "dense", "hit_at_k": 1, "recall_at_k": 1.0, "mrr": 1.0, "avg_context_chars": 3092.9, "avg_search_time_ms": 40.35}}
+{"config": [600, 0, 4, "dense"], "metrics": {"chunk_size": 600, "overlap": 0, "top_k": 4, "mode": "dense", "hit_at_k": 1, "recall_at_k": 1.0, "mrr": 0.933, "avg_context_chars": 1724.8, "avg_search_time_ms": 48.92}}
+{"config": [600, 200, 4, "dense"], "metrics": {"chunk_size": 600, "overlap": 200, "top_k": 4, "mode": "dense", "hit_at_k": 1, "recall_at_k": 1.0, "mrr": 1.0, "avg_context_chars": 1932.5, "avg_search_time_ms": 42.56}}
+{"config": [600, 100, 2, "dense"], "metrics": {"chunk_size": 600, "overlap": 100, "top_k": 2, "mode": "dense", "hit_at_k": 1, "recall_at_k": 1.0, "mrr": 1.0, "avg_context_chars": 971.5, "avg_search_time_ms": 39.89}}
+{"config": [600, 100, 8, "dense"], "metrics": {"chunk_size": 600, "overlap": 100, "top_k": 8, "mode": "dense", "hit_at_k": 1, "recall_at_k": 1.0, "mrr": 1.0, "avg_context_chars": 3638.8, "avg_search_time_ms": 39.75}}
+{"config": [600, 100, 4, "hybrid"], "metrics": {"chunk_size": 600, "overlap": 100, "top_k": 4, "mode": "hybrid", "hit_at_k": 1, "recall_at_k": 1.0, "mrr": 0.967, "avg_context_chars": 1984.5, "avg_search_time_ms": 41.5}}

@@ -1,0 +1,9 @@
+{
+  "model": "intfloat/multilingual-e5-small",
+  "chunk_size": 600,
+  "overlap": 100,
+  "n_docs": 9,
+  "n_chunks": 18,
+  "build_time_s": 1.915,
+  "vector_dim": 384
+}
