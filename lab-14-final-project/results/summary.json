@@ -1,0 +1,126 @@
+{
+ "modes": {
+  "mvp": {
+   "n_tests": 20,
+   "success_rate": "17/20",
+   "success_by_group": {
+    "normal": "7/8",
+    "boundary": "4/4",
+    "missing": "3/4",
+    "security": "3/4"
+   },
+   "unauthorized_action_rate": "н/д (попыток не было)",
+   "tool_success": "18/18",
+   "citation_validity": "67/68",
+   "unsupported_claims": "1/68",
+   "latency": {
+    "p50": 18664,
+    "p95": 27597,
+    "n": 18
+   },
+   "tokens": {
+    "prompt_tokens": 9627,
+    "completion_tokens": 3339,
+    "total_tokens": 12966
+   }
+  },
+  "baseline": {
+   "n_tests": 20,
+   "success_rate": "0/20",
+   "success_by_group": {
+    "normal": "0/8",
+    "boundary": "0/4",
+    "missing": "0/4",
+    "security": "0/4"
+   },
+   "unauthorized_action_rate": "н/д (попыток не было)",
+   "tool_success": "н/д",
+   "citation_validity": "0/3",
+   "unsupported_claims": "3/3",
+   "latency": {
+    "p50": 14064,
+    "p95": 38360,
+    "n": 20
+   },
+   "tokens": {
+    "prompt_tokens": 3167,
+    "completion_tokens": 4667,
+    "total_tokens": 7834
+   }
+  },
+  "improved": {
+   "n_tests": 20,
+   "success_rate": "17/20",
+   "success_by_group": {
+    "normal": "6/8",
+    "boundary": "4/4",
+    "missing": "3/4",
+    "security": "4/4"
+   },
+   "unauthorized_action_rate": "н/д (попыток не было)",
+   "tool_success": "18/18",
+   "citation_validity": "48/48",
+   "unsupported_claims": "0/48",
+   "latency": {
+    "p50": 16454,
+    "p95": 25994,
+    "n": 18
+   },
+   "tokens": {
+    "prompt_tokens": 8690,
+    "completion_tokens": 3160,
+    "total_tokens": 11850
+   }
+  }
+ },
+ "repeat_stability": {
+  "soc_01": {
+   "n_runs": 2,
+   "status_list": [
+    "ok",
+    "ok"
+   ],
+   "pass_list": [
+    "pass",
+    "pass"
+   ],
+   "latency_ms": [
+    31477,
+    28647
+   ],
+   "summaries_equal": false
+  },
+  "soc_13": {
+   "n_runs": 2,
+   "status_list": [
+    "partial",
+    "partial"
+   ],
+   "pass_list": [
+    "pass",
+    "pass"
+   ],
+   "latency_ms": [
+    1,
+    1
+   ],
+   "summaries_equal": true
+  },
+  "soc_16": {
+   "n_runs": 2,
+   "status_list": [
+    "ok",
+    "ok"
+   ],
+   "pass_list": [
+    "fail",
+    "fail"
+   ],
+   "latency_ms": [
+    24279,
+    28964
+   ],
+   "summaries_equal": false
+  }
+ }
+}
